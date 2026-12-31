@@ -1,26 +1,44 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;padding:20px;background:#faf7f1;color:#292439;font:13px Inter,Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.logo{font-size:22px;font-weight:800;letter-spacing:-1px}.tag{font-size:9px;letter-spacing:1.4px;color:#776f87}
-.hero{background:#ded5f4;border-radius:18px;padding:18px;margin-bottom:18px}
-.hero h2{font-size:20px;margin:0 0 7px;letter-spacing:-.6px}.hero p{margin:0;color:#514a61;line-height:1.5;font-size:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:13px;padding:15px 12px;text-align:left;background:white;color:#292439;cursor:pointer;min-height:88px;box-shadow:0 1px 0 #e9e3ee}
-button:hover{background:#f0eafb}button strong{display:block;font-size:13px;margin-bottom:6px}button span{font-size:11px;color:#777084;line-height:1.35;display:block}
-.wide{grid-column:1/-1;min-height:66px;background:#292439;color:white}.wide span{color:#ded8e9}
-footer{margin-top:16px;border-top:1px solid #e5dfeb;padding-top:12px;color:#81798e;font-size:10px;line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.logo{font-size:23px;font-weight:800;letter-spacing:-1.2px}.tag{font-size:9px;letter-spacing:1.25px;color:#81798e}
+.hero{background:#ded5f4;border-radius:18px;padding:17px;margin-bottom:15px}.hero h2{font-size:20px;margin:0 0 6px;letter-spacing:-.6px}.hero p{margin:0;color:#514a61;line-height:1.5;font-size:11px}
+.label{font-size:10px;letter-spacing:1.1px;font-weight:700;color:#81798e;margin:14px 0 8px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.theme{padding:9px 4px;border-radius:11px;border:1px solid #e6e0ea;background:white;text-align:center;font-size:10px;color:#514a61;cursor:pointer}.theme.active{border:2px solid #a997dc;background:#f3effb}.dot{width:20px;height:20px;border-radius:50%;margin:0 auto 5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button.action{border:0;border-radius:13px;padding:13px 11px;text-align:left;background:white;color:#292439;cursor:pointer;min-height:82px;box-shadow:0 1px 0 #e9e3ee}
+button.action:hover{background:#f0eafb}button strong{display:block;font-size:12px;margin-bottom:5px}button span{font-size:10px;color:#777084;line-height:1.35;display:block}
+select{width:100%;border:1px solid #e6e0ea;background:white;border-radius:10px;padding:10px;color:#292439;font-size:11px}
+.wide{grid-column:1/-1;min-height:62px!important;background:#292439!important;color:white!important}.wide span{color:#ded8e9!important}
+.export{margin-top:9px;width:100%;min-height:50px!important;background:#e7e0f6!important}
+#status{font-size:10px;line-height:1.4;color:#6d6579;min-height:22px;margin-top:10px}
+footer{margin-top:8px;border-top:1px solid #e5dfeb;padding-top:10px;color:#81798e;font-size:9px;line-height:1.5}
 </style></head><body>
-<header><div class="logo">MOTIF<span style="color:#a997dc">.</span></div><div class="tag">STUDIO TOOLS / 01</div></header>
-<section class="hero"><h2>Your creative workspace.</h2><p>Generate editable brand foundations, website concepts, social templates and UI components directly on your Figma canvas.</p></section>
-<div class="grid">
-<button data="brand"><strong>✳ Brand kit</strong><span>Palette, type system and identity board</span></button>
-<button data="website"><strong>↗ Website concept</strong><span>Responsive-inspired landing page layout</span></button>
-<button data="social"><strong>▧ Social templates</strong><span>Three editable post concepts</span></button>
-<button data="kit"><strong>◫ UI kit</strong><span>Buttons, cards and form elements</span></button>
-<button class="wide" data="website"><strong>Build a complete starter canvas →</strong><span>Start with the website layout. Add the other boards as needed.</span></button>
+<header><div class="logo">MOTIF<span style="color:#a997dc">.</span></div><div class="tag">DESIGN ASSISTANT / 02</div></header>
+<section class="hero"><h2>Your creative workspace.</h2><p>Build brand foundations, website concepts, social assets and reusable UI components — all as editable Figma layers.</p></section>
+<div class="label">CHOOSE A COLOUR DIRECTION</div>
+<div class="themes">
+<button class="theme active" data-theme="lavender"><div class="dot" style="background:#b8a8e8"></div>Lavender</button>
+<button class="theme" data-theme="peach"><div class="dot" style="background:#efa887"></div>Peach</button>
+<button class="theme" data-theme="mint"><div class="dot" style="background:#87c7b0"></div>Mint</button>
+<button class="theme" data-theme="mono"><div class="dot" style="background:#99999f"></div>Mono</button>
 </div>
-<footer>Made for MOTIF Studio · Lavender / cream visual system<br>All generated elements are editable Figma layers.</footer>
+<div class="label">DESIGN GENERATORS</div>
+<div class="grid">
+<button class="action" data="brand"><strong>✳ Brand kit</strong><span>Palette, type and identity board</span></button>
+<button class="action" data="website"><strong>↗ Website builder</strong><span>Full editorial landing page concept</span></button>
+<button class="action" data="mobile"><strong>▯ Mobile layout</strong><span>390px mobile homepage design</span></button>
+<button class="action" data="kit"><strong>◫ UI component kit</strong><span>Reusable buttons and card components</span></button>
+<button class="action wide" data="social"><strong>▧ Social media pack</strong><span>Generate three matching editable posts</span></button>
+</div>
+<div class="label">SOCIAL FORMAT</div>
+<select id="format"><option value="portrait">Portrait · 1080 × 1350</option><option value="square">Square · 1080 × 1080</option><option value="story">Story · 1080 × 1920</option></select>
+<button class="action export" data="export"><strong>↓ Export selected frame as 2× PNG</strong><span>Select a frame on the canvas first.</span></button>
+<div id="status">Ready when you are ✦</div>
+<footer>MOTIF Studio · v2.0 · Lavender-first visual system<br>Generated elements remain editable in Figma.</footer>
 <script>
-document.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>parent.postMessage({pluginMessage:{type:b.getAttribute("data")}},"*")));
+let theme="lavender";
+document.querySelectorAll("[data-theme]").forEach(b=>b.addEventListener("click",()=>{theme=b.dataset.theme;document.querySelectorAll("[data-theme]").forEach(x=>x.classList.toggle("active",x===b));}));
+document.querySelectorAll("button[data]").forEach(b=>b.addEventListener("click",()=>{parent.postMessage({pluginMessage:{type:b.dataset,theme,format:document.getElementById("format").value}},"*");document.getElementById("status").textContent="Creating your design…";}));
+onmessage=e=>{const m=e.data.pluginMessage;if(!m)return;if(m.type==="status")document.getElementById("status").textContent=m.message;if(m.type==="download"){const bytes=new Uint8Array(m.bytes);const url=URL.createObjectURL(new Blob([bytes],{type:"image/png"}));const a=document.createElement("a");a.href=url;a.download=m.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);document.getElementById("status").textContent="PNG downloaded: "+m.name;}};
 </script></body></html>
